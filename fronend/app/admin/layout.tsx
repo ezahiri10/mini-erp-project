@@ -35,7 +35,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     async function fetchMe() {
       try {
         const data = await apiGet("/auth/me");
-        console.log("[AdminLayout] fetchMe response:", data);
         
         // Check if response has user object with ADMIN role
         if (!data?.user?.role) {
@@ -51,7 +50,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         }
         
         setUser(data.user);
-        console.log("[AdminLayout] Admin verified:", data.user);
       } catch (err) {
         console.error("[AdminLayout] Error fetching user:", err);
         router.push("/login");

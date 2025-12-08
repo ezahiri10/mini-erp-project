@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { Network, Plus, Edit2, Trash2, Search, ToggleRight, ToggleLeft } from "lucide-react";
 import { toast } from "react-toastify";
+import { apiGet } from "@/lib/api";
 
 interface Binding {
   id: string;
@@ -49,53 +50,44 @@ export default function StructurePage() {
   async function fetchData() {
     try {
       setLoading(true);
-      // Mock data - replace with actual API calls
-      const mockOperators: Operator[] = [
-        { id: "3", name: "Mike Operator", email: "mike@example.com" },
-        { id: "4", name: "John Operator", email: "john@example.com" },
-        { id: "5", name: "Sarah Operator", email: "sarah@example.com" },
-      ];
+      
+      console.log("[Structure] Fetching users...");
+      // Fetch all users from the API
+      const usersData = await apiGet("/users");
+      console.log("[Structure] Users data received:", usersData);
+      
+      const allUsers = Array.isArray(usersData) ? usersData : usersData.data || [];
+      console.log("[Structure] Total users:", allUsers.length);
+      
+      // Filter operators and supervisors
+      const operatorsList: Operator[] = allUsers
+        .filter((user: any) => user.role === "OPERATOR")
+        .map((user: any) => ({
+          id: user.id,
+          name: user.name,
+          email: user.email,
+        }));
+      
+      const supervisorsList: Supervisor[] = allUsers
+        .filter((user: any) => user.role === "SUPERVISOR")
+        .map((user: any) => ({
+          id: user.id,
+          name: user.name,
+          email: user.email,
+        }));
 
-      const mockSupervisors: Supervisor[] = [
-        { id: "2", name: "Sarah Supervisor", email: "sarah@example.com" },
-        { id: "6", name: "Emma Supervisor", email: "emma@example.com" },
-      ];
+      console.log("[Structure] Operators:", operatorsList.length);
+      console.log("[Structure] Supervisors:", supervisorsList.length);
 
-      const mockBindings: Binding[] = [
-        {
-          id: "b1",
-          operatorId: "3",
-          operatorName: "Mike Operator",
-          supervisorId: "2",
-          supervisorName: "Sarah Supervisor",
-          createdAt: "2024-11-01",
-          status: "ACTIVE",
-        },
-        {
-          id: "b2",
-          operatorId: "4",
-          operatorName: "John Operator",
-          supervisorId: "2",
-          supervisorName: "Sarah Supervisor",
-          createdAt: "2024-10-20",
-          status: "ACTIVE",
-        },
-        {
-          id: "b3",
-          operatorId: "5",
-          operatorName: "Sarah Operator",
-          supervisorId: "6",
-          supervisorName: "Emma Supervisor",
-          createdAt: "2024-10-10",
-          status: "INACTIVE",
-        },
-      ];
+      // TODO: Fetch actual bindings from API when endpoint is available
+      const mockBindings: Binding[] = [];
 
-      setOperators(mockOperators);
-      setSupervisors(mockSupervisors);
+      setOperators(operatorsList);
+      setSupervisors(supervisorsList);
       setBindings(mockBindings);
     } catch (err: any) {
-      toast.error("Failed to load structure");
+      console.error("[Structure] Error fetching data:", err);
+      toast.error(err.message || "Failed to load structure");
     } finally {
       setLoading(false);
     }
@@ -332,9 +324,54 @@ export default function StructurePage() {
               </button>
               <button
                 onClick={() => {
-                  toast.success(editingBinding ? "Binding updated" : "Binding created");
+                  // Validate form
+                  if (!formData.operatorId || !formData.supervisorId) {
+                    toast.error("Please select both operator and supervisor");
+                    return;
+                  }
+
+                  // Find operator and supervisor names
+                  const operator = operators.find(op => op.id === formData.operatorId);
+                  const supervisor = supervisors.find(sup => sup.id === formData.supervisorId);
+
+                  if (!operator || !supervisor) {
+                    toast.error("Invalid operator or supervisor selection");
+                    return;
+                  }
+
+                  if (editingBinding) {
+                    // Update existing binding
+                    const updatedBindings = bindings.map((b) =>
+                      b.id === editingBinding.id
+                        ? {
+                            ...b,
+                            operatorId: formData.operatorId,
+                            operatorName: operator.name,
+                            supervisorId: formData.supervisorId,
+                            supervisorName: supervisor.name,
+                          }
+                        : b
+                    );
+                    setBindings(updatedBindings);
+                    toast.success("Binding updated");
+                  } else {
+                    // Create new binding
+                    const newBinding: Binding = {
+                      id: `binding-${Date.now()}`,
+                      operatorId: formData.operatorId,
+                      operatorName: operator.name,
+                      supervisorId: formData.supervisorId,
+                      supervisorName: supervisor.name,
+                      createdAt: new Date().toISOString().split('T')[0],
+                      status: "ACTIVE",
+                    };
+                    setBindings([...bindings, newBinding]);
+                    toast.success("Binding created");
+                  }
+                  
                   setModalOpen(false);
-                  fetchData();
+                  setEditingBinding(null);
+                  setFormData({ operatorId: "", supervisorId: "" });
                 }}
                 className="px-4 py-2 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white rounded-lg transition-all font-medium"
               >

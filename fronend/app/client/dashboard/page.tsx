@@ -74,17 +74,9 @@ export default function ClientDashboardPage() {
   return (
     <div className="py-8">
       {/* Header */}
-      <div className="flex justify-between items-center mb-8">
-        <div>
-          <h1 className="text-3xl font-bold text-white">Dashboard</h1>
-          <p className="text-gray-400 mt-1">Welcome to your client portal</p>
-        </div>
-        <button
-          onClick={handleLogout}
-          className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded transition duration-200"
-        >
-          Logout
-        </button>
+      <div className="mb-6 sm:mb-8">
+        <h1 className="text-2xl sm:text-3xl font-bold text-white">Dashboard</h1>
+        <p className="text-gray-400 mt-1 text-sm sm:text-base">Welcome to your client portal</p>
       </div>
 
       {error && (
@@ -94,19 +86,19 @@ export default function ClientDashboardPage() {
       )}
 
       {/* Stats Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-6 sm:mb-8">
         {/* Total Claims Card */}
-        <div className="bg-gray-800 rounded-lg p-6 border border-gray-700">
+        <div className="bg-gray-800 rounded-lg p-4 sm:p-6 border border-gray-700">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-gray-400 text-sm">Total Claims</p>
-              <p className="text-3xl font-bold text-white mt-2">
+              <p className="text-gray-400 text-xs sm:text-sm">Total Claims</p>
+              <p className="text-2xl sm:text-3xl font-bold text-white mt-1 sm:mt-2">
                 {stats?.totalClaims || 0}
               </p>
             </div>
-            <div className="bg-blue-600 bg-opacity-20 p-3 rounded-lg">
+            <div className="bg-blue-600 bg-opacity-20 p-2 sm:p-3 rounded-lg">
               <svg
-                className="w-8 h-8 text-blue-400"
+                className="w-6 h-6 sm:w-8 sm:h-8 text-blue-400"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -123,17 +115,17 @@ export default function ClientDashboardPage() {
         </div>
 
         {/* Submitted Claims */}
-        <div className="bg-gray-800 rounded-lg p-6 border border-gray-700">
+        <div className="bg-gray-800 rounded-lg p-4 sm:p-6 border border-gray-700">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-gray-400 text-sm">Submitted</p>
-              <p className="text-3xl font-bold text-white mt-2">
+              <p className="text-gray-400 text-xs sm:text-sm">Submitted</p>
+              <p className="text-2xl sm:text-3xl font-bold text-white mt-1 sm:mt-2">
                 {stats?.claimsByStatus?.SUBMITTED || 0}
               </p>
             </div>
-            <div className="bg-yellow-600 bg-opacity-20 p-3 rounded-lg">
+            <div className="bg-yellow-600 bg-opacity-20 p-2 sm:p-3 rounded-lg">
               <svg
-                className="w-8 h-8 text-yellow-400"
+                className="w-6 h-6 sm:w-8 sm:h-8 text-yellow-400"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -150,17 +142,17 @@ export default function ClientDashboardPage() {
         </div>
 
         {/* Resolved Claims */}
-        <div className="bg-gray-800 rounded-lg p-6 border border-gray-700">
+        <div className="bg-gray-800 rounded-lg p-4 sm:p-6 border border-gray-700">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-gray-400 text-sm">Resolved</p>
-              <p className="text-3xl font-bold text-white mt-2">
+              <p className="text-gray-400 text-xs sm:text-sm">Resolved</p>
+              <p className="text-2xl sm:text-3xl font-bold text-white mt-1 sm:mt-2">
                 {stats?.claimsByStatus?.RESOLVED || 0}
               </p>
             </div>
-            <div className="bg-green-600 bg-opacity-20 p-3 rounded-lg">
+            <div className="bg-green-600 bg-opacity-20 p-2 sm:p-3 rounded-lg">
               <svg
-                className="w-8 h-8 text-green-400"
+                className="w-6 h-6 sm:w-8 sm:h-8 text-green-400"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -178,10 +170,10 @@ export default function ClientDashboardPage() {
       </div>
 
       {/* Quick Actions */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
         <Link href="/client/claims">
-          <div className="bg-gray-800 rounded-lg p-6 border border-gray-700 hover:border-blue-500 cursor-pointer transition duration-200">
-            <h3 className="text-lg font-semibold text-white mb-2">
+          <div className="bg-gray-800 rounded-lg p-4 sm:p-6 border border-gray-700 hover:border-blue-500 cursor-pointer transition duration-200">
+            <h3 className="text-base sm:text-lg font-semibold text-white mb-2">
               View Claims
             </h3>
             <p className="text-gray-400 text-sm">
@@ -191,8 +183,8 @@ export default function ClientDashboardPage() {
         </Link>
 
         <Link href="/client/claims/new">
-          <div className="bg-gray-800 rounded-lg p-6 border border-gray-700 hover:border-green-500 cursor-pointer transition duration-200">
-            <h3 className="text-lg font-semibold text-white mb-2">
+          <div className="bg-gray-800 rounded-lg p-4 sm:p-6 border border-gray-700 hover:border-green-500 cursor-pointer transition duration-200">
+            <h3 className="text-base sm:text-lg font-semibold text-white mb-2">
               New Claim
             </h3>
             <p className="text-gray-400 text-sm">
@@ -202,8 +194,8 @@ export default function ClientDashboardPage() {
         </Link>
 
         <Link href="/client/products">
-          <div className="bg-gray-800 rounded-lg p-6 border border-gray-700 hover:border-purple-500 cursor-pointer transition duration-200">
-            <h3 className="text-lg font-semibold text-white mb-2">
+          <div className="bg-gray-800 rounded-lg p-4 sm:p-6 border border-gray-700 hover:border-purple-500 cursor-pointer transition duration-200">
+            <h3 className="text-base sm:text-lg font-semibold text-white mb-2">
               Products
             </h3>
             <p className="text-gray-400 text-sm">
@@ -212,8 +204,8 @@ export default function ClientDashboardPage() {
           </div>
         </Link>
 
-        <div className="bg-gray-800 rounded-lg p-6 border border-gray-700">
-          <h3 className="text-lg font-semibold text-white mb-2">Need Help?</h3>
+        <div className="bg-gray-800 rounded-lg p-4 sm:p-6 border border-gray-700">
+          <h3 className="text-base sm:text-lg font-semibold text-white mb-2">Need Help?</h3>
           <p className="text-gray-400 text-sm">
             Contact support for assistance with your account
           </p>
