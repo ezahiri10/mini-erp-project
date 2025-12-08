@@ -1,15 +1,31 @@
 "use client";
 
 import { useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import { useAuth } from "./context/AuthContext";
 
 export default function RootRedirect() {
   const router = useRouter();
+  const pathname = usePathname();
   const { user, token, loading } = useAuth();
 
   useEffect(() => {
+    // Don't redirect if on client login page - it's a separate portal
+    if (pathname === "/client/login") {
+      return;
+    }
+
+    // Don't redirect if on main login/register pages
+    if (pathname === "/login" || pathname === "/register") {
+      return;
+    }
+
     if (loading) return;
+
+    // Only redirect from root page
+    if (pathname !== "/") {
+      return;
+    }
 
     // No token - redirect to login
     if (!token || !user) {
@@ -34,7 +50,7 @@ export default function RootRedirect() {
       default:
         router.replace("/login");
     }
-  }, [user, token, loading, router]);
+  }, [user, token, loading, router, pathname]);
 
   // Show loading state while checking auth
   if (loading) {
