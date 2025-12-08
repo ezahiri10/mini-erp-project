@@ -15,7 +15,7 @@ export const clientLogin = async (req: Request, res: Response) => {
 
     const user = await prisma.user.findUnique({
       where: { email },
-      select: { id: true, name: true, email: true, role: true, password: true },
+      select: { id: true, name: true, email: true, role: true, password: true, status: true },
     });
 
     if (!user) {
@@ -25,6 +25,13 @@ export const clientLogin = async (req: Request, res: Response) => {
     // Check if user is a CLIENT
     if (user.role !== "CLIENT") {
       return res.status(403).json({ error: "This portal is for clients only" });
+    }
+
+    console.log(`[Client Login] User ${email} status: ${user.status}`);
+
+    // Check if user account is active
+    if (user.status !== "ACTIVE") {
+      return res.status(403).json({ error: "Your account has been deactivated. Please contact an administrator." });
     }
 
     // Password verification using bcrypt

@@ -19,6 +19,13 @@ export const login = async (req: Request, res: Response) => {
     const user = await prisma.user.findUnique({ where: { email } });
     if (!user) return res.status(401).json({ message: "Invalid credentials" });
     
+    console.log(`[Login] User ${email} status: ${user.status}`);
+    
+    // Check if user account is active
+    if (user.status !== "ACTIVE") {
+      return res.status(403).json({ message: "Your account has been deactivated. Please contact an administrator." });
+    }
+    
     // Verify password
     const match = await comparePassword(password, user.password);
     if (!match) return res.status(401).json({ message: "Invalid credentials" });

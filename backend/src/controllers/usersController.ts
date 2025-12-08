@@ -24,9 +24,12 @@ export const createUser = async (req: Request, res: Response) => {
         email,
         password: hashedPassword,
         role,
+        status: "ACTIVE", // Ensure new users are created as ACTIVE
       },
-      select: { id: true, name: true, email: true, role: true },
+      select: { id: true, name: true, email: true, role: true, status: true },
     });
+
+    console.log(`[Create User] Created user ${email} with status: ACTIVE`);
 
     return res.status(201).json({ message: "User created successfully", user });
   } catch (error) {
@@ -69,17 +72,29 @@ export const updateUser = async (req: Request, res: Response) => {
     const id = req.params.id;
     const { name, email, password, role, status } = req.body;
 
-    const data: any = { name, email, role, status };
+    // Only include fields that are provided
+    const data: any = {};
+    if (name !== undefined) data.name = name;
+    if (email !== undefined) data.email = email;
+    if (role !== undefined) data.role = role;
+    if (status !== undefined) {
+      // Convert lowercase status to uppercase for database
+      data.status = status.toUpperCase();
+    }
 
     if (password) {
       data.password = await hashPassword(password);
     }
+
+    console.log(`[Update User] Updating user ${id} with data:`, data);
 
     const user = await prisma.user.update({
       where: { id },
       data,
       select: { id: true, name: true, email: true, role: true, status: true },
     });
+
+    console.log(`[Update User] User ${id} updated successfully. New status: ${user.status}`);
 
     return res.json({ message: "User updated", user });
   } catch (error) {

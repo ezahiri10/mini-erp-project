@@ -56,7 +56,7 @@ export default function UsersPage() {
         name: user.name,
         email: user.email,
         role: user.role,
-        status: user.status || "active",
+        status: (user.status || "ACTIVE").toLowerCase() as "active" | "inactive", // Convert ACTIVE/INACTIVE to active/inactive
         createdAt: user.createdAt ? new Date(user.createdAt).toLocaleDateString() : "N/A",
       }));
       setUsers(mappedUsers);
