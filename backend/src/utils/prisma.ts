@@ -1,3 +1,4 @@
+import "dotenv/config";
 import { PrismaClient } from '../generated/prisma/index.js';
 
 // Create a single Prisma Client instance

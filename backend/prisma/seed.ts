@@ -1,3 +1,4 @@
+import "dotenv/config";
 import prisma from "../src/utils/prisma.ts";
 import { hashPassword } from "../src/utils/hash.ts";
 
@@ -77,6 +78,7 @@ async function main() {
   } catch (e) {
     console.log("Error creating client:", e);
   }
+}
 
 main()
   .catch((e) => {

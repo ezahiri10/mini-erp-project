@@ -47,6 +47,17 @@ export const login = async (req: Request, res: Response) => {
   }
 };
 
+export const logout = async (req: Request, res: Response) => {
+  try {
+    // In a JWT-based system, logout is handled client-side by removing the token
+    // This endpoint is mainly for session cleanup if needed
+    return res.json({ message: "Logged out successfully" });
+  } catch (err) {
+    console.error("Logout error:", err);
+    return res.status(500).json({ error: "Server error" });
+  }
+};
+
 export const me = async (req: Request, res: Response) => {
   try {
     // added by authMiddleware

@@ -1,6 +1,9 @@
+// Load environment variables FIRST, before any other imports
+import dotenv from "dotenv";
+dotenv.config();
+
 import express from "express";
 import cors from "cors";
-import dotenv from "dotenv";
 
 // Import Routes
 import authRoutes from "./routes/authRoutes.ts";
@@ -10,8 +13,6 @@ import claimRoutes from "./routes/claimRoutes.ts";
 import productRoutes from "./routes/productRoutes.ts";
 import operatorRoutes from "./routes/operatorRoutes.ts";
 import clientRoutes from "./routes/clientRoutes.ts";
-
-dotenv.config();
 
 const app = express();
 

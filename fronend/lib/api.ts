@@ -208,12 +208,13 @@ export async function apiLogin(email: string, password: string, role: string) {
     console.log(`[apiLogin] Response Status: ${res.status} ${res.statusText}`);
 
     let data: any = null;
+    const responseText = await res.text();
+    
     try {
-      data = await res.json();
+      data = responseText ? JSON.parse(responseText) : null;
     } catch (parseErr) {
-      const text = await res.text();
-      console.log(`[apiLogin] Response as text:`, text);
-      data = { error: text || "Failed to parse response" };
+      console.log(`[apiLogin] Failed to parse JSON, raw response:`, responseText);
+      data = { error: responseText || "Failed to parse response" };
     }
 
     console.log(`[apiLogin] Response Data:`, data);
@@ -224,12 +225,10 @@ export async function apiLogin(email: string, password: string, role: string) {
         status: res.status, 
         statusText: res.statusText,
         message, 
-        data 
+        data,
+        rawResponse: responseText
       });
-      toast.error(message, {
-        position: "top-right",
-        autoClose: 5000,
-      });
+      // Don't show toast here - let the page handle error display
       throw new Error(message);
     }
 
@@ -351,14 +350,7 @@ export async function apiLogout() {
       credentials: "include",
     });
 
-    if (!res.ok) {
-      console.warn(`[apiLogout] Logout failed: ${res.status}`);
-      toast.warning("Logout incomplete", {
-        position: "top-right",
-        autoClose: 3000,
-      });
-    }
-
+    // Clear tokens regardless of server response
     if (typeof window !== "undefined") {
       localStorage.removeItem("token");
       localStorage.removeItem("authToken");
@@ -366,6 +358,15 @@ export async function apiLogout() {
       sessionStorage.removeItem("token");
       sessionStorage.removeItem("authToken");
       sessionStorage.removeItem("userRole");
+    }
+
+    if (!res.ok) {
+      console.warn(`[apiLogout] Logout failed: ${res.status}`);
+      toast.warning("Logout incomplete", {
+        position: "top-right",
+        autoClose: 3000,
+      });
+      return false;
     }
 
     console.log("[apiLogout] Success");

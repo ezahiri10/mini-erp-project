@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { apiLogin } from "@/lib/api";
 import { LogIn, AlertCircle, Shield, User, Lock, Mail } from "lucide-react";
 import { CustomSelect } from "@/app/components/CustomSelect";
-import { toast } from "react-toastify";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -23,19 +22,16 @@ export default function LoginPage() {
     if (!email.trim()) {
       const msg = "Email is required";
       setError(msg);
-      toast.error(msg);
       return;
     }
     if (!password.trim()) {
       const msg = "Password is required";
       setError(msg);
-      toast.error(msg);
       return;
     }
     if (!role) {
       const msg = "Role is required";
       setError(msg);
-      toast.error(msg);
       return;
     }
 
